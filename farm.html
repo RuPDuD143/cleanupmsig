@@ -1513,9 +1513,15 @@ function queuePlantActions(item, pendingActions, statusCell, afterHarvest) {
       data: { owner: actor(), plot_asset_id: item.plot_asset_id, slot_index: item.index, seed_tpl_id: seed.seed_tpl_id, seed_batch_id: Number(seed.seed_asset_id) },
       _label: `🌱 Plant (tpl ${seed.seed_tpl_id}) — ${plotLabel}`
     });
+    // Water right after planting (this variant only)
+    pendingActions.push({
+      account: CONTRACT, name: "water",
+      data: { owner: actor(), plot_asset_id: item.plot_asset_id, slot_index: item.index },
+      _label: `💧 Water (after plant) — ${plotLabel}`
+    });
     const extraBadge = afterHarvest
       ? `<span class="badge badge-harvest">🌾 Harvest</span> ` : '';
-    statusCell.innerHTML = extraBadge + `<span class="badge badge-plant">🌱 Plant</span>`;
+    statusCell.innerHTML = extraBadge + `<span class="badge badge-plant">🌱 Plant + 💧 Water</span>`;
     return;
   }
 
